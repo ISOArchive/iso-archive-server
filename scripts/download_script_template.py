@@ -140,6 +140,7 @@ async def download(url: str, dry: bool, chunk_size=1 << 15, tries=0):
                 connector = aiohttp.TCPConnector(limit=5, force_close=True)
                 async with aiohttp.ClientSession(connector=connector) as session:
                     async with session.get(url, timeout=None) as response:
+                        response.raise_for_status()
                         async with aiofiles.open(
                             path.with_suffix(path.suffix + ".part"), "wb"
                         ) as file:

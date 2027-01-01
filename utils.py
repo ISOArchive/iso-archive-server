@@ -61,7 +61,8 @@ def get_os_manifest_from_path(path: Path, without_size=False) -> OS | None:
             size=path.stat().st_size if not without_size else 0,
             url=f"{getenv('DOWNLOAD_URL', '')}/{path.relative_to(get_archive_path())}",
         )
-    except ValueError as e:
+    except (ValueError, OSError) as e:
+        # OSError: the file vanished before we could read its size
         print(f"Error parsing {path}: {e}")
         return None
 
